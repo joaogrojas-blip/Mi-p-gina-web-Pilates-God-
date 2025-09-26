@@ -1,0 +1,197 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda - Zapatillas Importadas</title>
+  <meta name="description" content="Compra zapatillas importadas de edición limitada. Envíos internacionales y garantía de autenticidad.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b6b;--muted:#9aa4b2;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#071023 0%, #0f1724 100%); color:#e6f0ff}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1200px;margin:32px auto;padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .mark{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9a6b);display:flex;align-items:center;justify-content:center;font-weight:800;color:#071023}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-weight:600;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:18px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .hero h1{font-size:34px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;background:var(--accent);padding:12px 18px;border-radius:10px;color:#071023;font-weight:700}
+    .filters{display:flex;gap:10px;margin-top:12px}
+    .search{flex:1;display:flex;background:var(--glass);padding:8px;border-radius:10px}
+    .search input{flex:1;background:transparent;border:0;color:inherit;padding:8px;outline:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:26px}
+    .product{background:var(--card);padding:14px;border-radius:12px;transition:transform .18s ease, box-shadow .18s ease}
+    .product:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(2,6,23,0.6)}
+    .product img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .product h3{margin:10px 0 6px;font-size:16px}
+    .price{font-weight:800}
+    .badge{display:inline-block;background:rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;font-size:13px;color:var(--muted)}
+    footer{margin:40px 0 20px;color:var(--muted);text-align:center}
+    /* responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.hero-card{order:2}.hero img{width:100%;height:auto}.container{margin:16px auto}}
+    /* cart */
+    .cart-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .cart-modal{position:fixed;right:20px;top:80px;width:360px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(2,6,23,0.6);display:none}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .cart-item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+    .muted{color:var(--muted)}
+    .pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-weight:700}
+    .hero-right img{width:100%;border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">ZI</div>
+        <div>
+          <div style="font-weight:800">Zapatillas Importadas</div>
+          <div class="muted" style="font-size:12px">Edición limitada · Envíos internacionales</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#productos">Productos</a>
+        <a href="#envios">Envíos</a>
+        <a href="#contacto">Contacto</a>
+        <button class="cart-btn" id="cartToggle">🛒 Carrito <span id="cartCount" style="margin-left:6px;" class="pill">0</span></button>
+      </nav>
+    </header><section class="hero">
+  <div class="hero-card">
+    <h1>Calzado importado. Auténtico. Exclusivo.</h1>
+    <p>Encuentra las últimas zapatillas traídas desde EE. UU., Europa y Asia. Garantía de autenticidad y envío seguro a Perú y todo el mundo.</p>
+    <a class="cta" href="#productos">Ver colección</a>
+
+    <div class="filters">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:.8;margin-right:8px"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"></circle></svg>
+        <input id="searchInput" placeholder="Buscar por marca, modelo..." />
+      </div>
+      <div class="badge">Envío 24-72h</div>
+      <div class="badge">Pago seguro</div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <div class="muted">Filtrar por:</div>
+      <button class="badge" onclick="filterBrand('')">Todo</button>
+      <button class="badge" onclick="filterBrand('Nike')">Nike</button>
+      <button class="badge" onclick="filterBrand('Adidas')">Adidas</button>
+      <button class="badge" onclick="filterBrand('New Balance')">New Balance</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Zapatilla destacada">
+  </div>
+</section>
+
+<main id="productos">
+  <h2 style="margin:18px 0 6px">Colección destacada</h2>
+  <p class="muted">Modelos importados con stock limitado.</p>
+
+  <div class="grid" id="productGrid">
+    <!-- Productos generados por JS -->
+  </div>
+</main>
+
+<footer>
+  <div class="muted">© <span id="year"></span> Zapatillas Importadas · Atención: pedidos@zimportadas.example</div>
+</footer>
+
+  </div>  <div class="cart-modal" id="cartModal" aria-hidden="true">
+    <h3 style="margin:0 0 10px">Tu carrito</h3>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div class="muted">Total:</div>
+      <div style="font-weight:800">S/. <span id="cartTotal">0.00</span></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="cta" style="flex:1" onclick="checkout()">Pagar</button>
+      <button class="cart-btn" style="flex:1" onclick="clearCart()">Vaciar</button>
+    </div>
+  </div>  <script>
+    const products = [
+      {id:1,name:'Air Runner X',brand:'Nike',price:299.99,img:'https://images.unsplash.com/photo-1600180758890-0b1f0d1f7f3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:2,name:'Street Classic',brand:'Adidas',price:269.50,img:'https://images.unsplash.com/photo-1542293787938-c9e299b8802b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:3,name:'Urban Glide',brand:'New Balance',price:240.00,img:'https://images.unsplash.com/photo-1519741491571-9ff6b2b6b3d7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:4,name:'Runner Pro',brand:'Nike',price:349.00,img:'https://images.unsplash.com/photo-1528701800489-47604f6b1e3d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:5,name:'Heritage 91',brand:'Adidas',price:199.00,img:'https://images.unsplash.com/photo-1542293787938-8b6c14f0b1b9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:6,name:'Balance Elite',brand:'New Balance',price:279.99,img:'https://images.unsplash.com/photo-1519741491571-3c0a7f2a0e4f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'}
+    ];
+
+    // Simple cart in local state
+    let cart = [];
+
+    function renderProducts(list){
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const el = document.createElement('div'); el.className='product';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="muted">${p.brand}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div class="price">S/. ${p.price.toFixed(2)}</div>
+            <button class="cart-btn" onclick="addToCart(${p.id})">Agregar</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function addToCart(id){
+      const prod = products.find(p=>p.id===id);
+      const existing = cart.find(c=>c.id===id);
+      if(existing) existing.qty++;
+      else cart.push({id:prod.id,name:prod.name,price:prod.price,img:prod.img,qty:1});
+      updateCartUI();
+    }
+
+    function updateCartUI(){
+      document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById('cartItems').innerHTML = '';
+      cart.forEach(item=>{
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `<img src="${item.img}" alt="${item.name}"><div style=\"flex:1\"><div>${item.name}</div><div class=\"muted\">S/. ${item.price.toFixed(2)} x ${item.qty}</div></div><div style=\"font-weight:800\">S/. ${(item.price*item.qty).toFixed(2)}</div>`;
+        document.getElementById('cartItems').appendChild(div);
+      });
+      document.getElementById('cartTotal').innerText = cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2);
+    }
+
+    function filterBrand(brand){
+      if(!brand) renderProducts(products);
+      else renderProducts(products.filter(p=>p.brand===brand));
+    }
+
+    document.getElementById('cartToggle').addEventListener('click', ()=>{
+      const modal = document.getElementById('cartModal');
+      modal.style.display = modal.style.display==='block' ? 'none' : 'block';
+    });
+
+    function checkout(){
+      if(cart.length===0){alert('Tu carrito está vacío. Agrega productos para continuar.'); return}
+      // Demo checkout flow
+      alert('Redirigiendo a pasarela de pago (demo)...\nTotal: S/. '+document.getElementById('cartTotal').innerText);
+    }
+
+    function clearCart(){cart = []; updateCartUI();}
+
+    document.getElementById('searchInput').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      if(!q) renderProducts(products);
+      else renderProducts(products.filter(p=> p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)));
+    });
+
+    // Init
+    renderProducts(products);
+    updateCartUI();
+    document.getElementById('year').innerText = new Date().getFullYear();
+  </script></body>
+</html>
